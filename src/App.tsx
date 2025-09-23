@@ -1,11 +1,25 @@
+import { useRef } from "react";
 import "./App.css";
+import Button from "./components/Button";
+import Container from "./components/Container";
 import Input from "./components/Input";
+import Form, { type FormHandle } from "./components/Form";
 
 function App() {
+  const customForm = useRef<FormHandle>(null);
+  function handleSave(data: unknown) {
+    const extractedData = data as { name: string; age: string };
+    customForm.current?.clear();
+  }
   return (
     <main>
-      <Input id="name" label="Your name" />
-      <Input id="age" label="Your age" />
+      <Form onSave={handleSave} ref={customForm}>
+        <Input type="text" label="Name" id="name" />
+        <Input type="number" label="Age" id="age" />
+        <p>
+          <Button>Save</Button>
+        </p>
+      </Form>
     </main>
   );
 }
